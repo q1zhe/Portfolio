@@ -53,6 +53,11 @@
             <a href="#llm-project" class="project-button">View Full Project →</a>
           </div>
           <div class="project-card">
+            <strong>Melbourne Traffic Congestion Forecasting Assistant (Machine Learning, XGBoost, RAG)</strong><br />
+            <em>Developed a traffic congestion prediction system using Melbourne transport and microclimate data, with an AI assistant to explain predictions.</em><br />
+            <a href="#traffic-project" class="project-button">View Full Project →</a>
+          </div>
+          <div class="project-card">
             <strong>ECG Arrhythmia Classification (PyTorch, Deep Learning, Medical Data Processing)</strong><br />
             <em>Built and evaluated a deep feedforward neural network to classify heartbeats using the MIT-BIH Arrhythmia dataset (100k+ ECG samples).</em><br />
             <a href="#ecg-classification-project" class="project-button">View full project →</a>
@@ -240,6 +245,146 @@
 
       <div class="project-footer">
       <a href="#work" class="button small">← Back to Projects</a>
+      </div>
+    </article>
+
+    <!-- Traffic Congestion Project -->
+    <article id="traffic-project">
+      <h2 class="major">Melbourne Traffic Congestion Forecasting Assistant</h2>
+
+      <p>
+        <strong>Predicting Traffic Congestion Using Machine Learning and AI</strong><br />
+        Developed a traffic congestion forecasting system using Melbourne transport
+        and microclimate data. The project combines machine learning models with an
+        AI-powered assistant that allows users to explore congestion predictions
+        for different locations and times.
+      </p>
+
+      <h3>Why This Project Matters</h3>
+      <p>
+        Traffic conditions vary depending on location, time and environmental
+        factors. This project explores how historical transport and microclimate
+        data can be used to identify congestion patterns and provide accessible,
+        data-driven traffic predictions through a conversational interface.
+      </p>
+
+      <hr />
+
+      <h3>Environment Setup</h3>
+      <ul>
+        <li><strong>Development environment:</strong> Python / Jupyter Notebook</li>
+        <li><strong>Programming language:</strong> Python</li>
+        <li><strong>Data source:</strong> City of Melbourne Open Data</li>
+        <li><strong>Interface:</strong> Streamlit</li>
+      </ul>
+
+      <hr />
+
+      <h3>Technical Configuration</h3>
+      <ul>
+        <li><strong>Machine learning models:</strong> Logistic Regression, Random Forest and XGBoost</li>
+        <li><strong>Selected prediction model:</strong> XGBoost</li>
+        <li><strong>Data processing:</strong> Pandas, NumPy</li>
+        <li><strong>Visualisation:</strong> Matplotlib / Seaborn</li>
+        <li><strong>AI integration:</strong> LLM-powered explanations and conversational interaction</li>
+      </ul>
+
+      <hr />
+
+      <h3>Dataset</h3>
+      <p>
+        The project uses publicly available datasets from the City of Melbourne,
+        combining transport activity counts with microclimate sensor readings.
+      </p>
+
+      <ul>
+        <li><strong>Transport data:</strong> Historical vehicle activity counts across Melbourne monitoring locations.</li>
+        <li><strong>Environmental data:</strong> Temperature, wind speed, humidity, PM2.5 and noise measurements.</li>
+        <li><strong>Data period:</strong> January 2025 – December 2025 (configured analysis period).</li>
+        <li><strong>Prediction target:</strong> Low, Medium and High traffic congestion.</li>
+      </ul>
+
+      <h4>Preprocessing and Feature Engineering</h4>
+      <ul>
+        <li>Cleaned and filtered transport records, excluding unreliable sensors and irrelevant vehicle categories.</li>
+        <li>Aggregated transport observations into hourly records by monitoring location.</li>
+        <li>Combined traffic records with hourly environmental measurements.</li>
+        <li>Created time-based features, including hour, day of week and weekend indicators.</li>
+        <li>Developed traffic congestion labels using traffic volume percentiles.</li>
+      </ul>
+
+      <hr />
+
+      <h3>Model Development</h3>
+      <p>
+        Three classification models were compared to predict traffic congestion
+        levels. Feature engineering incorporated historical traffic patterns,
+        location characteristics, time-based variables and environmental
+        measurements.
+      </p>
+
+      <ul>
+        <li><strong>Logistic Regression:</strong> Baseline classification model.</li>
+        <li><strong>Random Forest:</strong> Tree-based ensemble model.</li>
+        <li><strong>XGBoost:</strong> Gradient boosting model used in the prediction interface.</li>
+      </ul>
+
+      <hr />
+
+      <h3>Evaluation & Benchmarking</h3>
+      <p>
+        The dataset was divided chronologically into training, validation and
+        testing periods to evaluate performance on later observations and reduce
+        temporal data leakage.
+      </p>
+
+      <ul>
+        <li><strong>Task:</strong> Three-class traffic congestion classification.</li>
+        <li><strong>Evaluation:</strong> Accuracy, precision, recall and F1-score (include only metrics actually calculated).</li>
+        <li><strong>Validation:</strong> Temporal training, validation and testing split.</li>
+      </ul>
+
+      <figure class="project-figure">
+        <img src="confusion_matrix_traffic.png" alt="Confusion matrix">
+        <figcaption>
+          The confusion matrix shows how accurately the XGBoost model classifies Low, Medium and High traffic congestion. The diagonal represents correct predictions, while other values show misclassifications. 
+          The model achieved a Macro F1-score of 0.85 (85%) on the final test set, indicating strong overall performance across the three classes.
+        </figcaption>
+      </figure>
+
+      <hr />
+
+      <h3>AI-Powered Prediction Assistant</h3>
+      <p>
+        An interactive assistant allows users to select a monitoring location and
+        specify a date and time to explore predicted congestion levels. The
+        interface presents the predicted class, confidence and probability
+        breakdown, while an LLM generates plain-language explanations and
+        recommendations based on the prediction context.
+      </p>
+
+      <figure class="project-figure">
+        <img src="images/trafficUI.png" alt="User interface">
+        <figcaption>
+          User interface allowing user to select a monitoring location and specify a date and time to explore predicted congestion levels.
+        </figcaption>
+      </figure>
+
+      <p>
+        Historical environmental measurements were used during model development.
+        The current prediction interface uses median environmental values as
+        baseline inputs rather than fetching live weather conditions.
+      </p>
+
+      <hr />
+
+      <h3>Demo & Resources</h3>
+      <ul>
+        <li><a href="https://github.com/q1zhe/melbourne-traffic-congestion-forecasting-assistant" target="_blank">GitHub repository</a></li>
+      </ul>
+
+      <div class="project-footer">
+        <a href="#work" class="button small">← Back to Projects</a>
       </div>
     </article>
 
